@@ -1,5 +1,60 @@
 {
-	"hello":[
-		{"word": "Hello json-server"}
-	]
+  "userTable": [
+    {
+      "zandaka": 80000,
+      "kozaBango": "1000000",
+      "name": "鈴木太郎",
+      "id": "1"
+    },
+    {
+      "zandaka": 50000,
+      "kozaBango": "2000000",
+      "name": "佐藤次郎",
+      "id": "2"
+    },
+    {
+      "zandaka": 33000,
+      "kozaBango": "3000000",
+      "name": "佐藤三郎",
+      "id": "3"
+    },
+    {
+      "zandaka": 80000,
+      "kozaBango": "4000000",
+      "name": "佐々木花子",
+      "id": "4"
+    },
+    {
+      "zandaka": 80000,
+      "kozaBango": "5000000",
+      "name": "高橋洋子",
+      "id": "5"
+    },
+    {
+      "zandaka": 80000,
+      "kozaBango": "6000000",
+      "name": "村上真子",
+      "id": "6"
+    }
+  ],
+  "historyTable": [
+    {
+      "id": "2024-07-08T09:17:21.449Z",
+      "kozaBango": "1000000",
+      "selfKozaBango": "1000000",
+      "time": "2024-07-08T09:17:21.449Z",
+      "type": "seikyu",
+      "kingaku": "4000",
+      "message": "夕飯代ください"
+    },
+    {
+      "id": "2024-07-08T09:17:34.327Z",
+      "kozaBango": "1000000",
+      "selfKozaBango": "2000000",
+      "time": "2024-07-08T09:17:34.327Z",
+      "type": "shiharai",
+      "kingaku": "4000",
+      "message": "夕飯代ください"
+    }
+  ]
 }
