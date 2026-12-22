@@ -16,7 +16,7 @@ function Home() {
         <p>ユーザー名：{customer.name}</p>
         <p>預金残高：{customer.zandaka.toLocaleString()}円</p>
       </div>
-	  <button onClick={() => navigate("/Sent2")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+	  <button onClick={() => navigate("/SentList")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
         送金する
       </button>
     </div>
