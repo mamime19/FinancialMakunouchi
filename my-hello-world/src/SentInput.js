@@ -9,6 +9,7 @@ import human6 from './images/human6.png';
 import { useParams } from "react-router-dom";
 import { useState } from "react"
 import { useNavigate } from "react-router-dom";
+import './SentInput.css';
 
 
 
@@ -48,6 +49,8 @@ function SentInput() {
 
 	const [isSending, setIsSending] = React.useState(false);
 
+    const [msginput, msgsetInput] = React.useState("");
+
 	async function handleTransfer() {
 
     	if (!isValidAmount || isSending) {
@@ -66,8 +69,14 @@ function SentInput() {
                 	},
                 	body: JSON.stringify({
                     	recipientId: id,
-                    	amount: Number(amount)
-                	})
+                    	amount: Number(amount),
+                        message: msginput
+                    })
+                    
+                    
+
+
+                        
             	}
         	);
 
@@ -98,7 +107,7 @@ function SentInput() {
     return (
         <div>
             
-
+            <div className="recipient-info">
             <p>送金先：{recipient.name}</p>
 			<img
                 src={images[recipient.image]}
@@ -107,13 +116,14 @@ function SentInput() {
                 height="100"
         	/>
             <p>口座番号：{recipient.kozaBango}</p>
-
+            </div>
+            <div className="sent-form">
             <p>
                 送金可能上限金額：
                 {maxAmount.toLocaleString()}円
             </p>
 
-			<h1>送金金額入力</h1>
+			<h4>送金金額入力</h4>
 				<input type="number"
 					placeholder="金額を入力してください"
 					min="0"
@@ -122,6 +132,12 @@ function SentInput() {
 			/>
 
 			<span className="yen">円</span>
+
+            <h4>コメント（任意）</h4>
+            <input　type="text"
+                placeholder="コメントを入力してください"
+
+            />
 
 			<button
   					disabled={!isValidAmount || isSending}
@@ -138,8 +154,10 @@ function SentInput() {
                 </p>
             )}
 
-           
-
+           <button onClick={() => navigate("/")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+            ホーム画面に戻る
+            </button>
+            </div>
 
         </div>
     );
