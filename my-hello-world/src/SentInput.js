@@ -47,8 +47,6 @@ function SentInput() {
 
     return (
         <div>
-			<h1>送金先</h1>
-
             <h1>送金金額入力</h1>
 
             <p>送金先：{recipient.name}</p>
