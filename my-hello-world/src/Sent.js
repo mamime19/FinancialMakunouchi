@@ -1,7 +1,7 @@
 import React from 'react';
 import human1 from './images/human1.png';
 
-function Home() {
+function Sent() {
 	return(
 		<div>
 			<img src={human1} alt="text" width="100px" height="100px"></img>
@@ -13,4 +13,4 @@ function Home() {
 		</div>
 	);
 }
-export default Home;
+export default Sent;
