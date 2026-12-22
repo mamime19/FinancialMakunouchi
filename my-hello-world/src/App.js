@@ -10,7 +10,7 @@ function App() {
     return (
         <div>
             <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<SentInput/>} />
                 <Route path="/SentList" element={<SentList />} />
                 <Route path="/SentInput/:id" element={<SentInput />} /> 
             </Routes>
