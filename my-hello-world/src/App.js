@@ -3,7 +3,7 @@ import React from 'react'
 import './App.css';
 import Home from './Home';
 import SentList from './SentList';
-import SentInput from './SentInput'
+import SentInput from './SentInput';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -12,7 +12,7 @@ function App() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/SentList" element={<SentList />} />
-                <Route path="/SentInput" element={<SentInput />} /> 
+                <Route path="/SentInput/:id" element={<SentInput />} /> 
             </Routes>
         </div>
     );
