@@ -1,0 +1,35 @@
+.user-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 15px;
+
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+
+  cursor: pointer;
+  gap: 20px;
+  text-align: left;
+  font-size: 18px;
+}
+
+.user-button:hover {
+  background-color: #f0f4ff;
+}
+
+.user-button img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-button span:nth-of-type(1) {
+  flex: 1;
+  font-weight: bold;
+}
+
+.arrow {
+  font-size: 28px;
+  color: #888;
+}

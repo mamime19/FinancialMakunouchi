@@ -6,6 +6,8 @@ import human4 from './images/human4.png';
 import human5 from './images/human5.png';
 import human6 from './images/human6.png';
 import db from './db.json';
+import { useNavigate } from 'react-router-dom';
+import './SentList.css';
 
 function SentList() {
 	const userId = "1";
@@ -13,6 +15,7 @@ function SentList() {
 		user => user.id !==userId
 	);
 	const humans = [human1, human2, human3, human4, human5, human6]
+  const navigate = useNavigate();
 	return(
 		<div>
       <h1>ユーザー一覧</h1>
@@ -28,10 +31,12 @@ function SentList() {
           />
 
           <p>{user.name}</p>
+          <button onClick={() => navigate("/SentInput")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+            送金する
+          </button>
 
         </div>
       ))}
-
     </div>
 	);
 }
