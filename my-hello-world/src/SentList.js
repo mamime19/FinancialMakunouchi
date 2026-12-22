@@ -7,7 +7,7 @@ import human5 from './images/human5.png';
 import human6 from './images/human6.png';
 import db from './db.json';
 
-function Sent2() {
+function SentList() {
 	const userId = "1";
 	const users = db.userTable.filter(
 		user => user.id !==userId
@@ -35,4 +35,4 @@ function Sent2() {
     </div>
 	);
 }
-export default Sent2;
+export default SentList;

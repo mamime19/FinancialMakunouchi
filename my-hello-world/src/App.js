@@ -2,7 +2,7 @@ import logo from './logo.svg';
 import React from 'react'
 import './App.css';
 import Home from './Home';
-import Sent2 from './Sent2';
+import SentList from './SentList';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -10,7 +10,7 @@ function App() {
         <div>
             <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/Sent2" element={<Sent2 />} />
+                <Route path="/SentList" element={<SentList />} />
             </Routes>
         </div>
     );
