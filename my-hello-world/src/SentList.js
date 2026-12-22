@@ -31,7 +31,7 @@ function SentList() {
           />
 
           <p>{user.name}</p>
-          <button onClick={() => navigate("/SentInput")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+          <button onClick={() => navigate(`/sentinput/${user.id}`)} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
             送金する
           </button>
 
