@@ -95,6 +95,14 @@
       "amount": 2,
       "message": "こんにちは",
       "created_at": "2026-12-23T02:35:17.112Z"
+    },
+    {
+      "transaction_id": 13,
+      "sender_id": 2,
+      "receiver_id": 3,
+      "amount": 100,
+      "message": "",
+      "created_at": "2026-12-23T05:35:02.488Z"
     }
   ]
 }
