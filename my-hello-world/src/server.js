@@ -8,7 +8,7 @@ const app = express();
 app.use(cors({ origin: "http://localhost:3000" }));
 app.use(express.json());
 
-const dbPath = path.join(__dirname, "src", "db.json");
+const dbPath = path.join(__dirname, "db.json");
 // 取引履歴を保存するJSONファイルのパス
 const transactionPath = path.join(
     __dirname,
@@ -55,12 +55,14 @@ function saveTransaction(senderId, receiverId, amount, message) {
 // 送金処理を行うAPI
 app.post("/transfer", (req, res) => {
 
-	const { recipientId, amount, message } = req.body;
+	const { senderId, recipientId, amount, message } = req.body;
 
-    try {
+    // try {
         const db = JSON.parse(fs.readFileSync(dbPath, "utf8"));
 
-        const user = db.userTable.find(user => user.id === "1");
+		const user = db.userTable.find(
+			user => user.id === senderId
+		);
 
         const recipient = db.userTable.find(
             user => user.id === recipientId
@@ -113,11 +115,11 @@ app.post("/transfer", (req, res) => {
             message: "送金が完了しました"
         });
 
-    } catch (error) {
-        res.status(500).json({
-            message: "送金処理に失敗しました"
-        });
-    }
+    // } catch (error) {
+    //     res.status(500).json({
+    //         message: "送金処理に失敗しました"
+    //     });
+    // }
 });
 
 app.listen(3001, "127.0.0.1", () => {

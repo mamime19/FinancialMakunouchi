@@ -87,6 +87,7 @@ function SentInput() {
 
     	} catch (error) {
         	alert("送金結果を確認できませんでした");
+			alert(`エラーが発生しました: ${error.message}`);
     	} finally {
         	setIsSending(false);
     	}
@@ -134,6 +135,7 @@ function SentInput() {
 				onChange={(e) => setInput(e.target.value)}
 			/>
 			<span className="yen">円</span>
+
 			<button
   					disabled={!isValidAmount || isSending}
   					onClick={handleTransfer}
