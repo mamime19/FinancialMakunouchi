@@ -166,7 +166,6 @@ function RequestDetail() {
 
             </div>
 
-            {request.status === "pending" ? (
 
 
 
