@@ -7,6 +7,7 @@ import SentInput from './SentInput';
 import SentComplete from './SentComplete'
 import Request from './Request'
 import RequestComplete from './RequestComplete'
+import RequestDetail from "./RequestDetail";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
                 <Route path="/SentComplete" element={<SentComplete />} />
                 <Route path="/Request" element={<Request />} />
                 <Route path="/RequestComplete" element={<RequestComplete />} />
+                <Route path="/request/:id" element={<RequestDetail />}/>
             </Routes>
         </div>
     );
