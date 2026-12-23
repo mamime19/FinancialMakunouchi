@@ -96,6 +96,22 @@
     border-color: #3b82f6;
 }
 
+.comment-input {
+    width: 100%;
+    height: 55px;
+    padding: 0 15px;
+    font-size: 18px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
 /* ⭐変更：リンク作成ボタンを大きな青色に */
 .create-button {
     width: 100%;

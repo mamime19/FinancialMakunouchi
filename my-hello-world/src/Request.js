@@ -99,13 +99,14 @@ function SentInput() {
             </div>
 
             <div className="form-group">
-
-                    <label>コメント（任意）</label>
-            <input type="text"
-                placeholder="コメントを入力してください"
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-            />
+                        <label>コメント（任意）</label>
+                <input type="text"
+                    placeholder="コメントを入力してください"
+                    value={comment}
+                    className="comment-input"
+                    onChange={(e) => setComment(e.target.value)}
+                />
+                
             </div>
                 <button
                 onClick={handleCreateLink}
