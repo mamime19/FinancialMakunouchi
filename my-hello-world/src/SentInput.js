@@ -68,15 +68,11 @@ function SentInput() {
                     	"Content-Type": "application/json"
                 	},
                 	body: JSON.stringify({
-                    	recipientId: id,
-                    	amount: Number(amount),
-                        message: msginput
-                    })
-                    
-                    
-
-
-                        
+						senderId: userId,
+						recipientId: id,
+						amount: Number(amount),
+						message: input
+					})
             	}
         	);
 
@@ -91,6 +87,7 @@ function SentInput() {
 
     	} catch (error) {
         	alert("送金結果を確認できませんでした");
+			alert(`エラーが発生しました: ${error.message}`);
     	} finally {
         	setIsSending(false);
     	}
@@ -130,14 +127,14 @@ function SentInput() {
 					value={amount}
 					onChange={(e) => setAmount(e.target.value)}
 			/>
-
+			<h2>メッセージ</h2>
+			<input
+				type="text"
+				placeholder="メッセージを入力してください"
+				value={input}
+				onChange={(e) => setInput(e.target.value)}
+			/>
 			<span className="yen">円</span>
-
-            <h4>コメント（任意）</h4>
-            <input　type="text"
-                placeholder="コメントを入力してください"
-
-            />
 
 			<button
   					disabled={!isValidAmount || isSending}

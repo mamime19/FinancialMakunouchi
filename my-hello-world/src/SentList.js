@@ -37,7 +37,7 @@ function SentList() {
 
           <span>{user.name}</span>
 
-          <span className="arrow">›</span>
+          <span className="arrow"></span>
 
         </button>
       ))}
