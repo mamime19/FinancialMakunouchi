@@ -121,12 +121,16 @@ function SentInput() {
             </p>
 
 			<h4>送金金額入力</h4>
-				<input type="number"
+				<input
+					type="text"
+					inputMode="numeric"
 					placeholder="金額を入力してください"
-					min="0"
 					value={amount}
-					onChange={(e) => setAmount(e.target.value)}
-			/>
+					onChange={(e) => {
+						const value = e.target.value.replace(/[^0-9]/g, "");
+						setAmount(value);
+					}}
+				/>
 			<h2>メッセージ</h2>
 			<input
 				type="text"
