@@ -19,6 +19,9 @@ function Home() {
 	  <button onClick={() => navigate("/SentList")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
         送金する
       </button>
+      <button onClick={() => navigate("/Request")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+        請求する
+      </button>
     </div>
   );
 }
