@@ -21,21 +21,25 @@ function SentList() {
       <h1>ユーザー一覧</h1>
 
       {users.map((user) => (
-        <div key={user.id}>
+        <button
+          key={user.id}
+          onClick={() => navigate(`/SentInput/${user.id}`)}
+          className="user-button"
+          type="button"
+        >
 
           <img
-            src={humans[user.id - 1]}
+            src={humans[Number(user.id) - 1]}
             alt={user.name}
-            width="50"
-            height="50"
+            width="60"
+            height="60"
           />
 
-          <p>{user.name}</p>
-          <button onClick={() => navigate(`/sentinput/${user.id}`)} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
-            送金する
-          </button>
+          <span>{user.name}</span>
 
-        </div>
+          <span className="arrow"></span>
+
+        </button>
       ))}
     </div>
 	);
