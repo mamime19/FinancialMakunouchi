@@ -7,7 +7,7 @@ import SentInput from './SentInput';
 import SentComplete from './SentComplete'
 import Request from './Request'
 import RequestComplete from './RequestComplete'
-import RequestDetail from "./RequestDetail";
+import RequestDetail from './RequestDetail';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {

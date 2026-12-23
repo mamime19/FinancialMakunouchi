@@ -11,8 +11,6 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom";
 import './SentInput.css';
 
-
-
 function SentInput() {
     // 画像一覧
     const images = {
@@ -23,27 +21,25 @@ function SentInput() {
         human5: human5,
         human6: human6
     };
-
 	// URLからユーザーIDを取得
 	const { id } = useParams();
     const [amount, setAmount] = React.useState("");
 	// ユーザーのID
 	const userId = "1";
-	
     const user = db.userTable.find(
         user => user.id === userId
     );
-
 	// IDからユーザー情報を検索
     const recipient = db.userTable.find(
         user => user.id === id
     );
-	 const maxAmount = user.zandaka;
+	const maxAmount = user.zandaka;
     const isOverBalance = Number(amount) > maxAmount;
     const isValidAmount =
         Number.isInteger(Number(amount)) &&
         Number(amount) > 0 &&
         !isOverBalance;
+
 	const [input, setInput] = useState("");
 	const navigate = useNavigate();
 
@@ -111,6 +107,7 @@ function SentInput() {
                 alt={recipient.name}
                 width="100"
                 height="100"
+
         	/>
             <p>口座番号：{recipient.kozaBango}</p>
             </div>
@@ -159,7 +156,6 @@ function SentInput() {
             ホーム画面に戻る
             </button>
             </div>
-
         </div>
     );
 }

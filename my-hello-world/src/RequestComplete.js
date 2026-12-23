@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
+import "./RequestComplete.css";
 
-
-function SentComplete() {
+function RequestComplete() {
     const navigate = useNavigate();
     const location = useLocation();
     const requestUrl = location.state?.requestUrl || "";
@@ -17,33 +17,51 @@ function SentComplete() {
         }
     };
   return (
-     
-    <div>
-    <h2>請求リンクが作成されました</h2>
-    <p>以下のリンクを相手に共有してください。</p>
-    <div className="link-area">
+    <div className="request-complete-container">
+
+            <div className="request-complete-card">
+
+                <div className="request-complete-icon">
+                    ✓
+                </div>
+
+                <h2 className="request-complete-title">
+                    請求リンクが作成されました
+                </h2>
+
+                <p className="request-complete-description">
+                    以下のリンクを相手に共有してください。
+                </p>
+
+                <div className="request-complete-link-area">
+
                     <input
                         type="text"
                         value={requestUrl}
                         readOnly
                     />
 
-                    {/* ⭐ コピー機能 */}
                     <button
+                        className="request-complete-copy-button"
                         onClick={handleCopy}
                         type="button"
+                        disabled={!requestUrl}
                     >
-                        コピー
+                        リンクをコピー
                     </button>
+
                 </div>
 
-    <button onClick={() => navigate("/")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
-        ホーム画面に戻る
-    </button>
-    </div>
+                <button
+                    className="request-complete-home-button"
+                    onClick={() => navigate("/")}
+                    type="button"
+                >
+                    ホーム画面に戻る
+                </button>
 
-    
+            </div>
+
+        </div>    
   );
-}
-
-export default SentComplete;
+}export default RequestComplete;

@@ -1,0 +1,178 @@
+/* 画面全体の背景と中央配置 */
+.request-detail-container {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* 請求内容のカード */
+.request-detail-card {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    box-sizing: border-box;
+}
+
+/* タイトル */
+.request-detail-title {
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* 請求者情報 */
+.request-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.request-detail-info p {
+    font-size: 14px;
+    color: #334155;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 請求金額の表示部分 */
+.request-detail-amount {
+    background-color: #f1f5f9;
+    border-radius: 12px;
+
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.request-detail-amount h2 {
+    font-size: 16px;
+    color: #334155;
+    margin: 0 0 10px;
+}
+
+.request-detail-amount p {
+    font-size: 36px;
+    font-weight: bold;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* メッセージ表示部分 */
+.request-detail-message h3 {
+    font-size: 16px;
+    color: #334155;
+    margin: 0 0 10px;
+}
+
+.request-detail-message p {
+    background-color: #f8fafc;
+    color: #334155;
+
+    padding: 15px;
+    margin: 0;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    min-height: 50px;
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* 支払い状況 */
+.request-detail-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: #334155;
+}
+
+/* 未払い */
+.request-detail-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+/* 支払い済み */
+.request-detail-paid {
+    background-color: #dcfce7;
+    color: #166534;
+
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+/* 送金ボタン */
+.request-detail-send-button {
+    width: 100%;
+    min-height: 65px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.request-detail-send-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* 支払い完了メッセージ */
+.request-detail-paid-message {
+    background-color: #dcfce7;
+    color: #166534;
+
+    padding: 15px;
+    border-radius: 10px;
+
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .request-detail-card {
+        padding: 25px 20px;
+    }
+
+    .request-detail-title {
+        font-size: 23px;
+    }
+
+    .request-detail-amount p {
+        font-size: 30px;
+    }
+}

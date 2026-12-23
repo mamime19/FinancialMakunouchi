@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import "./RequestDetail.css";
 
 function RequestDetail() {
 
@@ -124,26 +125,54 @@ function RequestDetail() {
 
     // ⑤ 請求内容を表示
     return (
-        <div>
+    <div className="request-detail-container">
 
-            <h1>請求内容</h1>
+        <div className="request-detail-card">
 
-            <p>請求ID：{request.id}</p>
+            <h1 className="request-detail-title">
+                請求内容
+            </h1>
 
-            <p>請求者ID：{request.userId}</p>
+            <div className="request-detail-info">
+                <p>請求ID：{request.id}</p>
+                <p>請求者ID：{request.userId}</p>
+            </div>
 
-            <h2>請求金額</h2>
+            <div className="request-detail-amount">
+                <h2>請求金額</h2>
+                <p>{request.amount.toLocaleString()}円</p>
+            </div>
 
-            <p>
-                {Number.isFinite(Number(request.amount))
-                    ? Number(request.amount).toLocaleString()
-                    : "金額未取得"}
-                円
-            </p>
+            <div className="request-detail-message">
+                <h3>メッセージ</h3>
+                <p>{request.comment || "メッセージなし"}</p>
+            </div>
 
-            <h3>メッセージ</h3>
+            <div className="request-detail-status">
 
-            <p>{request.comment || "メッセージなし"}</p>
+                <span>支払い状況</span>
+
+                <span
+                    className={
+                        request.status === "pending"
+                            ? "request-detail-pending"
+                            : "request-detail-paid"
+                    }
+                >
+                    {request.status === "pending"
+                        ? "未払い"
+                        : "支払い済み"}
+                </span>
+
+            </div>
+
+            {request.status === "pending" ? (
+
+
+
+   
+
+            
 
             <p>
                 請求日時：
@@ -152,17 +181,11 @@ function RequestDetail() {
                     : "日時未取得"}
             </p>
 
-            <p>
-                支払い状況：
-                {request.status === "pending"
-                    ? "未払い"
-                    : request.status === "paid"
-                    ? "支払い済み"
-                    : "不明"}
-            </p>
+           
 
             {/* ⑥ 支払いボタン */}
             <button
+                className="request-detail-send-button"
                 onClick={handlePayment}
                 disabled={request.status === "paid" || paying}
             >
@@ -174,7 +197,7 @@ function RequestDetail() {
             </button>
 
         </div>
-    );
-}
+    </div>
+);
+}export default RequestDetail;
 
-export default RequestDetail;
