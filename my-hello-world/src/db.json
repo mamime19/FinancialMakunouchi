@@ -1,21 +1,21 @@
 {
   "userTable": [
     {
-      "zandaka": 79900,
+      "zandaka": 76798,
       "kozaBango": "1000000",
       "name": "鈴木太郎",
       "id": "1",
       "image": "human1"
     },
     {
-      "zandaka": 50100,
+      "zandaka": 51902,
       "kozaBango": "2000000",
       "name": "佐藤次郎",
       "id": "2",
       "image": "human2"
     },
     {
-      "zandaka": 33000,
+      "zandaka": 34300,
       "kozaBango": "3000000",
       "name": "佐藤三郎",
       "id": "3",

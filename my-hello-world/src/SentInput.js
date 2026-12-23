@@ -9,6 +9,7 @@ import human6 from './images/human6.png';
 import { useParams } from "react-router-dom";
 import { useState } from "react"
 import { useNavigate } from "react-router-dom";
+import './SentInput.css';
 
 function SentInput() {
     // 画像一覧
@@ -44,6 +45,8 @@ function SentInput() {
 
 	const [isSending, setIsSending] = React.useState(false);
 
+    const [msginput, msgsetInput] = React.useState("");
+
 	async function handleTransfer() {
 
     	if (!isValidAmount || isSending) {
@@ -61,9 +64,11 @@ function SentInput() {
                     	"Content-Type": "application/json"
                 	},
                 	body: JSON.stringify({
-                    	recipientId: id,
-                    	amount: Number(amount)
-                	})
+						senderId: userId,
+						recipientId: id,
+						amount: Number(amount),
+						message: input
+					})
             	}
         	);
 
@@ -78,6 +83,7 @@ function SentInput() {
 
     	} catch (error) {
         	alert("送金結果を確認できませんでした");
+			alert(`エラーが発生しました: ${error.message}`);
     	} finally {
         	setIsSending(false);
     	}
@@ -94,7 +100,7 @@ function SentInput() {
     return (
         <div>
             
-
+            <div className="recipient-info">
             <p>送金先：{recipient.name}</p>
 			<img
                 src={images[recipient.image]}
@@ -104,20 +110,27 @@ function SentInput() {
 
         	/>
             <p>口座番号：{recipient.kozaBango}</p>
-
+            </div>
+            <div className="sent-form">
             <p>
                 送金可能上限金額：
                 {maxAmount.toLocaleString()}円
             </p>
 
-			<h1>送金金額入力</h1>
+			<h4>送金金額入力</h4>
 				<input type="number"
 					placeholder="金額を入力してください"
 					min="0"
 					value={amount}
 					onChange={(e) => setAmount(e.target.value)}
 			/>
-
+			<h2>メッセージ</h2>
+			<input
+				type="text"
+				placeholder="メッセージを入力してください"
+				value={input}
+				onChange={(e) => setInput(e.target.value)}
+			/>
 			<span className="yen">円</span>
 
 			<button
@@ -134,6 +147,11 @@ function SentInput() {
                     送金可能な上限金額を超えています
                 </p>
             )}
+
+           <button onClick={() => navigate("/")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+            ホーム画面に戻る
+            </button>
+            </div>
         </div>
     );
 }
