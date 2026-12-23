@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
+import "./RequestDetail.css";
 
 function RequestDetail() {
 
@@ -57,34 +57,66 @@ function RequestDetail() {
     }
 
     return (
-        <div>
-            <h1>請求内容</h1>
+    <div className="request-detail-container">
 
-            <p>請求ID：{request.id}</p>
+        <div className="request-detail-card">
 
-            <p>請求者ID：{request.userId}</p>
+            <h1 className="request-detail-title">
+                請求内容
+            </h1>
 
-            <h2>請求金額</h2>
+            <div className="request-detail-info">
+                <p>請求ID：{request.id}</p>
+                <p>請求者ID：{request.userId}</p>
+            </div>
 
-            <p>{request.amount.toLocaleString()}円</p>
+            <div className="request-detail-amount">
+                <h2>請求金額</h2>
+                <p>{request.amount.toLocaleString()}円</p>
+            </div>
 
-            <h3>メッセージ</h3>
+            <div className="request-detail-message">
+                <h3>メッセージ</h3>
+                <p>{request.comment || "メッセージなし"}</p>
+            </div>
 
-            <p>{request.comment}</p>
+            <div className="request-detail-status">
 
-            <p>
-                請求日時：
-                {new Date(request.createdAt).toLocaleString("ja-JP")}
-            </p>
+                <span>支払い状況</span>
 
-            <p>
-                支払い状況：
-                {request.status === "pending" ? "未払い" : "支払い済み"}
-            </p>
+                <span
+                    className={
+                        request.status === "pending"
+                            ? "request-detail-pending"
+                            : "request-detail-paid"
+                    }
+                >
+                    {request.status === "pending"
+                        ? "未払い"
+                        : "支払い済み"}
+                </span>
 
-			<button onClick={()=>navigate("/SentComplete")}>送金</button>
+            </div>
+
+            {request.status === "pending" ? (
+
+                <button
+                    className="request-detail-send-button"
+                    onClick={() => navigate("/SentComplete")}
+                >
+                    送金する
+                </button>
+
+            ) : (
+
+                <p className="request-detail-paid-message">
+                    この請求はすでに支払い済みです。
+                </p>
+
+            )}
+
         </div>
-    );
-}
 
+    </div>
+);}
 export default RequestDetail;

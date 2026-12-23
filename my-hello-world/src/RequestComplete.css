@@ -1,0 +1,149 @@
+/* 画面全体の背景と中央配置 */
+.request-complete-container {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* 完了画面のカード */
+.request-complete-card {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    box-sizing: border-box;
+}
+
+/* 完了アイコン */
+.request-complete-icon {
+    width: 65px;
+    height: 65px;
+
+    background-color: #dcfce7;
+    color: #16a34a;
+
+    border-radius: 50%;
+    font-size: 36px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+/* タイトル */
+.request-complete-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* 説明文 */
+.request-complete-description {
+    font-size: 14px;
+    text-align: center;
+    color: #64748b;
+    margin: 0;
+}
+
+/* リンクとボタンの配置 */
+.request-complete-link-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 請求リンクの入力欄 */
+.request-complete-link-area input {
+    width: 100%;
+    height: 55px;
+
+    background-color: #f8fafc;
+    color: #334155;
+
+    font-size: 14px;
+    padding: 0 15px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+/* コピーボタン */
+.request-complete-copy-button {
+    width: 100%;
+    min-height: 65px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.request-complete-copy-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* コピーできない場合 */
+.request-complete-copy-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ホームボタン */
+.request-complete-home-button {
+    width: 100%;
+    min-height: 60px;
+
+    background-color: #64748b;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.request-complete-home-button:hover {
+    background-color: #475569;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .request-complete-card {
+        padding: 25px 20px;
+    }
+
+    .request-complete-title {
+        font-size: 20px;
+    }
+}

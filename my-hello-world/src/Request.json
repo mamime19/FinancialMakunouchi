@@ -37,8 +37,24 @@
       "amount": 100,
       "comment": "",
       "userId": "1",
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2026-12-23T04:50:40.236Z"
+    },
+    {
+      "id": "b328518b-d1cb-4b78-a95f-43be3058f080",
+      "amount": 200,
+      "comment": "",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-23T05:10:17.827Z"
+    },
+    {
+      "id": "6a8bb264-afd3-48e6-bda8-a7ff8acf5fea",
+      "amount": 100,
+      "comment": "",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-23T05:41:59.930Z"
     }
   ]
 }
