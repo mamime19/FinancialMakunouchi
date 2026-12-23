@@ -1,1 +1,20 @@
-{"requestTable": []}
+{
+  "requestTable": [
+    {
+      "id": "67ab5536-b6bd-4ce8-85b9-36995d7ff4bb",
+      "amount": 1000,
+      "comment": "",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-23T03:58:42.214Z"
+    },
+    {
+      "id": "ca7a210e-db90-41e7-89ea-9087bf5cc786",
+      "amount": 1000,
+      "comment": "",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-23T04:00:14.640Z"
+    }
+  ]
+}

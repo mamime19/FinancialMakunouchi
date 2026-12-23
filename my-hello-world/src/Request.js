@@ -104,12 +104,13 @@ function SentInput() {
 
             />
             </div>
-             <button onClick={() => navigate("/RequestComplete")}
-                    disabled={!isValidAmount}
-                    type="button"
-                    className="create-button"
+                <button
+                onClick={handleCreateLink}
+                disabled={!isValidAmount || isSending}
+                type="button"
+                className="create-button"
                 >
-                    リンクを作成
+                {isSending ? "作成中..." : "リンクを作成"}
                 </button>
                 <button
                     onClick={() => navigate("/")}
