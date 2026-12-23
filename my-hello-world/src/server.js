@@ -259,6 +259,7 @@ console.log("Request.jsonへの保存完了");
     // ⭐ 請求に対する支払いAPI
     app.post("/payments/:id", (req, res) => {
     console.log("★ 請求支払いAPIが呼び出されました");
+    
 
     try {
         // ① 請求IDを取得
@@ -326,6 +327,11 @@ console.log("Request.jsonへの保存完了");
             });
         }
 
+
+        console.log("支払う人のID:", senderId);
+        console.log("請求者のID:", request.userId);
+        console.log("ID比較:", Number(senderId) === Number(request.userId));
+        
         // ⑧ 自分自身への支払いを防止
         if (senderIdNumber === recipientIdNumber) {
             return res.status(400).json({

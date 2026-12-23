@@ -32,6 +32,7 @@ function SentInput() {
         Number(amount) > 0 
 
     // ⭐ 請求リンク作成
+            
     const handleCreateLink = async () => {
 
         if (!isValidAmount || isSending) return;
@@ -52,6 +53,7 @@ function SentInput() {
                         amount: Number(amount),
                         comment: comment,
                         userId: userId
+                        
                     })
                 }
             );
@@ -99,9 +101,10 @@ function SentInput() {
             <div className="form-group">
 
                     <label>コメント（任意）</label>
-            <input　type="text"
+            <input type="text"
                 placeholder="コメントを入力してください"
-
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
             />
             </div>
                 <button
