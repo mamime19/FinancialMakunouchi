@@ -122,6 +122,128 @@ app.post("/transfer", (req, res) => {
     // }
 });
 
+// ⭐ 請求情報の保存先
+const requestPath = path.join(__dirname, "Request.json");
+
+const crypto = require("crypto");
+
+// ⭐ 請求リンクを作成するAPI
+app.post("/requests", (req, res) => {
+    console.log("★ 請求APIが呼び出されました");
+    console.log("★ 受け取ったデータ:", req.body);
+
+    try {
+        const { amount, comment, userId } = req.body;
+        console.log("請求APIが呼び出されました");
+        console.log("受け取ったデータ:", req.body);
+
+        // 金額の確認
+        if (!Number.isSafeInteger(amount) || amount <= 0) {
+            return res.status(400).json({
+                message: "請求金額が正しくありません"
+            });
+        }
+
+        // ⭐ ユーザー情報はdb.jsonから取得
+        const db = JSON.parse(
+            fs.readFileSync(dbPath, "utf8")
+        );
+
+        const user = db.userTable.find(
+            user => user.id === userId
+        );
+
+        if (!user) {
+            return res.status(404).json({
+                message: "ユーザーが見つかりません"
+            });
+        }
+
+        // ⭐ 請求情報はRequest.jsonから取得
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        // 請求IDを生成
+        const requestId = crypto.randomUUID();
+
+        // 請求情報を作成
+        const requestData = {
+            id: requestId,
+            amount: amount,
+            comment: comment || "",
+            userId: userId,
+            status: "pending",
+            createdAt: new Date().toISOString()
+        };
+
+        // // ⭐ Request.jsonに保存
+        requestDb.requestTable.push(requestData);
+
+        // ⭐ 保存するデータを確認
+        console.log("保存するデータ:", requestData);
+
+        // ⭐ 保存先を確認
+        console.log("保存先:", requestPath);
+
+        // ⭐ Request.jsonに書き込む
+        fs.writeFileSync(
+            requestPath,
+            JSON.stringify(requestDb, null, 2),
+            "utf8"
+            );
+
+// ⭐ 保存完了を確認
+console.log("Request.jsonへの保存完了");
+
+        // リンクを生成
+        const requestUrl =
+            `http://localhost:3000/request/${requestId}`;
+
+        res.status(201).json({
+            message: "請求リンクを作成しました",
+            requestUrl: requestUrl,
+            request: requestData
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "請求リンクの作成に失敗しました"
+        });
+    }
+});
+// ⭐ 請求情報を取得するAPI
+app.get("/requests/:id", (req, res) => {
+
+    try {
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        const request = requestDb.requestTable.find(
+            item => item.id === req.params.id
+        );
+
+        if (!request) {
+            return res.status(404).json({
+                message: "請求情報が見つかりません"
+            });
+        }
+
+        res.json(request);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "請求情報の取得に失敗しました"
+        });
+    }
+});
+
+
 app.listen(3001, "127.0.0.1", () => {
     console.log("APIサーバー起動：http://127.0.0.1:3001");
 });
