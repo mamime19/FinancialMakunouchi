@@ -1,0 +1,156 @@
+
+/* ⭐追加：画面全体の背景と中央配置 */
+.request-container {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* ⭐追加：入力部分をカード型にする */
+.request-card {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    /* ⭐重要：縦並びにする */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    box-sizing: border-box;
+}
+
+/* ⭐追加：タイトルのデザイン */
+.request-title {
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: #1e293b;
+    margin: 0 0 10px;
+}
+
+/* ⭐追加：入力欄を縦並びにする */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #334155;
+}
+
+/* ⭐追加：金額入力欄を大きくする */
+.amount-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.amount-input input {
+    flex: 1;
+    min-width: 0;
+    height: 55px;
+    padding: 0 15px;
+    font-size: 18px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.amount-input span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ⭐追加：コメント入力欄 */
+.comment-input {
+    width: 100%;
+    height: 55px;
+    padding: 0 15px;
+    font-size: 16px;
+
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+/* ⭐追加：入力時の枠線 */
+.amount-input input:focus,
+.comment-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+/* ⭐変更：リンク作成ボタンを大きな青色に */
+.create-button {
+    width: 100%;
+    min-height: 65px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.create-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* ⭐追加：金額未入力時のボタン */
+.create-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* ⭐変更：ホームボタンをグレーに */
+.home-button {
+    width: 100%;
+    min-height: 60px;
+
+    background-color: #64748b;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.home-button:hover {
+    background-color: #475569;
+}
+
+/* ⭐追加：スマートフォン対応 */
+@media (max-width: 480px) {
+    .request-card {
+        padding: 25px 20px;
+    }
+
+    .request-title {
+        font-size: 23px;
+    }
+}
