@@ -1,61 +1,129 @@
+
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./RequestDetail.css";
 
 function RequestDetail() {
 
- // URLから請求IDを取得
+    // URLから請求IDを取得
     const { id } = useParams();
 
     // 請求情報を管理
     const [request, setRequest] = useState(null);
+
+    // エラー情報を管理
     const [error, setError] = useState("");
-	const navigate = useNavigate();
 
-    // 請求情報を取得する
+    // 支払い処理中かどうか
+    const [paying, setPaying] = useState(false);
+
+    const navigate = useNavigate();
+
+    // ログイン中のユーザーID（動作確認用）
+    // 実際にはログイン中のユーザーIDに置き換える
+    const senderId = 2;
+
+    // ① 請求情報を取得する
     useEffect(() => {
+    async function getRequest() {
+        setRequest(null);
+        setError("");
 
-        async function getRequest() {
+        try {
+            const response = await fetch(
+                `http://127.0.0.1:3001/requests/${id}`
+            );
 
-            setRequest(null);
-            setError("");
+            const data = await response.json();
 
-            try {
-
-                const response = await fetch(
-                    `http://127.0.0.1:3001/requests/${id}`
-                );
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    setError(data.message);
-                    return;
-                }
-
-                setRequest(data);
-
-            } catch (error) {
-
-                setError("請求情報の取得に失敗しました");
-
+            if (!response.ok) {
+                setError(data.message);
+                return;
             }
+
+            setRequest(data.request);
+
+        } catch (error) {
+            setError("請求情報の取得に失敗しました");
+        }
+    }
+
+         getRequest();
+        }, [id]);
+    // ② 支払い処理
+    const handlePayment = async () => {
+
+        if (paying) return;
+
+        if (request.status === "paid") {
+            alert("この請求は既に支払い済みです");
+            return;
         }
 
-        getRequest();
+        const confirmPayment = window.confirm(
+            `${Number(request.amount).toLocaleString()}円を支払いますか？`
+        );
 
-    }, [id]);
+        if (!confirmPayment) return;
 
-    // エラーが発生した場合
+        setPaying(true);
+        setError("");
+
+        try {
+
+            const response = await fetch(
+                `http://127.0.0.1:3001/payments/${id}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        senderId: senderId
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert(data.message);
+                return;
+            }
+
+            // 支払い完了
+            alert(data.message);
+
+            // 支払い完了画面へ移動
+            navigate("/SentComplete", {
+                state: {
+                    payment: data.payment
+                }
+            });
+
+        } catch (error) {
+
+            console.error("支払いエラー:", error);
+            alert("支払いに失敗しました");
+
+        } finally {
+
+            setPaying(false);
+
+        }
+    };
+
+    // ③ エラーが発生した場合
     if (error) {
         return <p>{error}</p>;
     }
 
-    // データ取得前
+    // ④ データ取得前
     if (!request) {
         return <p>読み込み中...</p>;
     }
 
+    // ⑤ 請求内容を表示
     return (
     <div className="request-detail-container">
 
@@ -100,23 +168,36 @@ function RequestDetail() {
 
             {request.status === "pending" ? (
 
-                <button
-                    className="request-detail-send-button"
-                    onClick={() => navigate("/SentComplete")}
-                >
-                    送金する
-                </button>
 
-            ) : (
 
-                <p className="request-detail-paid-message">
-                    この請求はすでに支払い済みです。
-                </p>
+   
 
-            )}
+            
+
+            <p>
+                請求日時：
+                {request.createdAt
+                    ? new Date(request.createdAt).toLocaleString("ja-JP")
+                    : "日時未取得"}
+            </p>
+
+           
+
+            {/* ⑥ 支払いボタン */}
+            <button
+                className="request-detail-send-button"
+                onClick={handlePayment}
+                disabled={request.status === "paid" || paying}
+            >
+                {paying
+                    ? "支払い処理中..."
+                    : request.status === "paid"
+                    ? "支払い済み"
+                    : "支払う"}
+            </button>
 
         </div>
-
     </div>
-);}
-export default RequestDetail;
+);
+}export default RequestDetail;
+

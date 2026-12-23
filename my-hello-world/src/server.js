@@ -214,36 +214,226 @@ console.log("Request.jsonへの保存完了");
         });
     }
 });
-// ⭐ 請求情報を取得するAPI
-app.get("/requests/:id", (req, res) => {
+
+    // ★請求リンクから請求情報を取得するAPI
+    app.get("/requests/:id", (req, res) => {
+    console.log("★ 請求情報取得APIが呼び出されました");
 
     try {
+        // URLから請求IDを取得
+        const requestId = req.params.id;
+
+        console.log("請求ID:", requestId);
+
+        // Request.jsonを読み込む
         const requestDb = JSON.parse(
             fs.readFileSync(requestPath, "utf8")
         );
 
+        // 請求IDで検索
         const request = requestDb.requestTable.find(
-            item => item.id === req.params.id
+            item => item.id === requestId
         );
 
+        // 請求情報が存在しない場合
         if (!request) {
             return res.status(404).json({
                 message: "請求情報が見つかりません"
             });
         }
 
-        res.json(request);
+        // 請求情報を返す
+        res.status(200).json({
+            message: "請求情報を取得しました",
+            request: request
+        });
 
     } catch (error) {
-        console.error(error);
+        console.error("請求情報取得エラー:", error);
 
         res.status(500).json({
             message: "請求情報の取得に失敗しました"
         });
     }
 });
+    // ⭐ 請求に対する支払いAPI
+    app.post("/payments/:id", (req, res) => {
+    console.log("★ 請求支払いAPIが呼び出されました");
+    
+
+    try {
+        // ① 請求IDを取得
+        const requestId = req.params.id;
+
+        // ② 支払う人のIDを取得
+        const { senderId } = req.body;
+
+        // ③ 支払う人のIDを確認
+        if (
+            senderId === undefined ||
+            senderId === null ||
+            !Number.isSafeInteger(Number(senderId)) ||
+            Number(senderId) <= 0
+        ) {
+            return res.status(400).json({
+                message: "支払う人のIDが正しくありません"
+            });
+        }
+
+        const senderIdNumber = Number(senderId);
+
+        // ④ 請求情報を取得
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        const request = requestDb.requestTable.find(
+            item => item.id === requestId
+        );
+
+        // 請求情報が存在しない場合
+        if (!request) {
+            return res.status(404).json({
+                message: "請求情報が見つかりません"
+            });
+        }
+
+        // ⑤ 請求金額を確認
+        if (
+            !Number.isSafeInteger(request.amount) ||
+            request.amount <= 0
+        ) {
+            return res.status(400).json({
+                message: "請求金額が正しくありません"
+            });
+        }
+
+        // ⑥ 請求者のIDを確認
+        const recipientIdNumber = Number(request.userId);
+
+        if (
+            !Number.isSafeInteger(recipientIdNumber) ||
+            recipientIdNumber <= 0
+        ) {
+            return res.status(400).json({
+                message: "請求者のIDが正しくありません"
+            });
+        }
+
+        // ⑦ 二重支払いを防止
+        if (request.status === "paid") {
+            return res.status(400).json({
+                message: "この請求は既に支払い済みです"
+            });
+        }
 
 
+        console.log("支払う人のID:", senderId);
+        console.log("請求者のID:", request.userId);
+        console.log("ID比較:", Number(senderId) === Number(request.userId));
+        
+        // ⑧ 自分自身への支払いを防止
+        if (senderIdNumber === recipientIdNumber) {
+            return res.status(400).json({
+                message: "自分自身への支払いはできません"
+            });
+        }
+
+        // ⑨ ユーザー情報を取得
+        const db = JSON.parse(
+            fs.readFileSync(dbPath, "utf8")
+        );
+
+        const sender = db.userTable.find(
+            user => Number(user.id) === senderIdNumber
+        );
+
+        const recipient = db.userTable.find(
+            user => Number(user.id) === recipientIdNumber
+        );
+
+        // ユーザー情報が存在しない場合
+        if (!sender || !recipient) {
+            return res.status(404).json({
+                message: "ユーザー情報が見つかりません"
+            });
+        }
+
+        // ⑩ 支払う人の残高を確認
+        if (
+            !Number.isSafeInteger(sender.zandaka) ||
+            sender.zandaka < 0
+        ) {
+            return res.status(400).json({
+                message: "支払う人の残高が正しくありません"
+            });
+        }
+
+        if (request.amount > sender.zandaka) {
+            return res.status(400).json({
+                message: "残高が不足しています"
+            });
+        }
+
+        // ⑪ 残高を更新
+        sender.zandaka -= request.amount;
+        recipient.zandaka += request.amount;
+
+        // ⑫ db.jsonを保存
+        const tempPath = dbPath + ".tmp";
+
+        fs.writeFileSync(
+            tempPath,
+            JSON.stringify(db, null, 2),
+            "utf8"
+        );
+
+        fs.renameSync(tempPath, dbPath);
+
+        // ⑬ 取引履歴を保存
+        saveTransaction(
+            sender.id,
+            recipient.id,
+            request.amount,
+            request.comment
+        );
+
+        // ⑭ 請求ステータスを更新
+        request.status = "paid";
+        request.paidAt = new Date().toISOString();
+
+        fs.writeFileSync(
+            requestPath,
+            JSON.stringify(requestDb, null, 2),
+            "utf8"
+        );
+
+        // ⑮ 支払い完了を返す
+        console.log("★ 支払いが完了しました");
+
+        res.status(200).json({
+            message: "支払いが完了しました",
+
+            payment: {
+                requestId: request.id,
+                amount: request.amount,
+                senderId: sender.id,
+                receiverId: recipient.id,
+                status: request.status,
+                paidAt: request.paidAt
+            }
+        });
+
+    } catch (error) {
+        console.error("支払いエラー:", error);
+
+        res.status(500).json({
+            message: "支払い処理に失敗しました"
+        });
+    }
+});
+
+        
 app.listen(3001, "127.0.0.1", () => {
     console.log("APIサーバー起動：http://127.0.0.1:3001");
 });
