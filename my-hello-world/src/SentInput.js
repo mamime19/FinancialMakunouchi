@@ -42,6 +42,46 @@ function SentInput() {
 	const [input, setInput] = useState("");
 	const navigate = useNavigate();
 
+	const [isSending, setIsSending] = React.useState(false);
+
+	async function handleTransfer() {
+
+    	if (!isValidAmount || isSending) {
+        	return;
+    	}
+
+    	setIsSending(true);
+
+    try {
+        	const response = await fetch(
+            	"http://127.0.0.1:3001/transfer",
+            	{
+                	method: "POST",
+                	headers: {
+                    	"Content-Type": "application/json"
+                	},
+                	body: JSON.stringify({
+                    	recipientId: id,
+                    	amount: Number(amount)
+                	})
+            	}
+        	);
+
+        	const result = await response.json();
+
+        	if (!response.ok) {
+            	alert(result.message);
+            	return;
+        	}
+
+        	navigate("/SentComplete", { replace: true });
+
+    	} catch (error) {
+        	alert("送金結果を確認できませんでした");
+    	} finally {
+        	setIsSending(false);
+    	}
+	}
 
     // 該当ユーザーがいない場合
     if (!user || !recipient || recipient.id === userId) {
@@ -81,12 +121,12 @@ function SentInput() {
 			<span className="yen">円</span>
 
 			<button
-  					disabled={!isValidAmount}
-  					onClick={() => navigate("/SentComplete")}
+  					disabled={!isValidAmount || isSending}
+  					onClick={handleTransfer}
   					type="button"
   					className="bg-blue-600 text-white px-6 py-3 rounded-lg"
 			>
-				送信
+				{isSending ? "送金中..." : "送金する"}
 			</button>
 
             {isOverBalance && (
