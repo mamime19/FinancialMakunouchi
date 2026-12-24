@@ -1,7 +1,114 @@
-.home-button {
-     width: 100%;
-    min-height: 40px;
+/* 画面全体の背景と中央配置 */
+.log-container {
+    min-height: 100vh;
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #f1f5f9;
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* 白いカード */
+.log-card {
+    width: 100%;
+    max-width: 450px;
+    min-height: 500px;
+    background-color: white;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    box-sizing: border-box;
+}
+
+/* タイトル */
+.log-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1e293b;
+    text-align: center;
+    margin: 0;
+}
+
+/* 請求履歴を縦並びにする */
+.log-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 各請求履歴のカード */
+.log-request-card {
+    width: 100%;
+    padding: 15px;
+    background-color: #f8fafc;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* 請求金額 */
+.log-request-card h3 {
+    font-size: 20px;
+    color: #1e293b;
+    margin: 0 0 12px;
+}
+
+/* 請求情報 */
+.log-request-card p {
+    font-size: 14px;
+    color: #334155;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+/* 支払い済み */
+.log-request-card .log-paid {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* 支払い待ち */
+.log-request-card .log-pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+/* 支払った人の情報 */
+.log-paid-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* 支払った人の画像 */
+.log-paid-user img {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ホームボタン */
+.home-button {
+    width: 100%;
+    min-height: 60px;
     background-color: #64748b;
     color: white;
 
@@ -12,4 +119,19 @@
     border-radius: 12px;
     cursor: pointer;
     transition: 0.2s;
+}
+
+.home-button:hover {
+    background-color: #475569;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .log-card {
+        padding: 30px 20px;
+    }
+
+    .log-title {
+        font-size: 24px;
+    }
 }
