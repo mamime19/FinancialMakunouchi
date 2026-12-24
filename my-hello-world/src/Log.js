@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 import React, { useState, useEffect } from "react";
 import human1 from "./images/human1.png";
@@ -6,6 +7,10 @@ import human3 from "./images/human3.png";
 import human4 from "./images/human4.png";
 import human5 from "./images/human5.png";
 import human6 from "./images/human6.png";
+=======
+import { useNavigate } from "react-router-dom";
+import './Log.css';
+>>>>>>> fbb943d77554418a52237c581c4701ee8fc967b7
 
 const userImages = { human1, human2, human3, human4, human5, human6 };
 
@@ -15,6 +20,7 @@ function Log() {
  const [error, setError] = useState("");
  const userId = "1";
 
+<<<<<<< HEAD
  useEffect(() => {
   async function getRequests() {
    try {
@@ -31,6 +37,12 @@ function Log() {
   }
   getRequests();
  }, []);
+=======
+      <button onClick={() => navigate("/")} type="button" className="home-button">
+        ホーム画面に戻る
+      </button>
+    </div>
+>>>>>>> fbb943d77554418a52237c581c4701ee8fc967b7
 
  if (loading) return <p>読み込み中...</p>;
  if (error) return <p>{error}</p>;
