@@ -33,31 +33,8 @@
       "amount": 45,
       "comment": "test",
       "userId": "1",
-<<<<<<< HEAD
       "status": "pending",
       "createdAt": "2026-12-23T06:34:15.343Z"
-    },
-    {
-      "id": "be008c95-905f-43c3-a9e2-9f51125164f6",
-      "amount": 100,
-      "comment": "",
-      "userId": "1",
-      "status": "pending",
-      "createdAt": "2026-12-23T06:36:04.884Z"
-    },
-    {
-      "id": "edb0793a-6956-4e6e-acb2-5a622b70f199",
-      "amount": 999,
-      "comment": "test",
-      "userId": "1",
-      "status": "pending",
-      "createdAt": "2026-12-24T01:41:04.828Z"
-=======
-      "status": "completed",
-      "createdAt": "2026-12-24T01:42:30.353Z",
-      "senderId": "2",
-      "paidAt": "2026-12-24T01:42:39.940Z"
->>>>>>> 42da71a757cafd7481338db6114eee427a25d877
     }
   ]
 }
