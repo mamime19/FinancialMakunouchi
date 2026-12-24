@@ -1,0 +1,188 @@
+
+/* 画面全体の背景と中央配置 */
+.request-container {
+    min-height: 100vh;
+    background-color: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* 請求内容をカード型にする */
+.request-card {
+    background-color: white;
+    width: 100%;
+    max-width: 450px;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-sizing: border-box;
+}
+
+/* タイトル */
+.request-title {
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: #1e293b;
+    margin: 0;
+}
+
+/* 支払い状況 */
+.status-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+}
+
+.status-label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.status-pending {
+    color: #d97706;
+    background-color: #fef3c7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-paid {
+    color: #15803d;
+    background-color: #dcfce7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 金額表示 */
+.amount-area {
+    text-align: center;
+    padding: 20px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.amount-label {
+    font-size: 16px;
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+.amount-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 0;
+}
+
+.amount-value span {
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+/* 請求詳細 */
+.detail-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.detail-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #64748b;
+}
+
+.detail-value {
+    font-size: 15px;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+/* 送金ボタン */
+.payment-button {
+    width: 100%;
+    min-height: 65px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.payment-button:hover {
+    background-color: #1d4ed8;
+}
+
+.payment-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* 支払い済みメッセージ */
+.paid-message {
+    width: 100%;
+    padding: 18px 10px;
+
+    background-color: #f0fdf4;
+    color: #15803d;
+
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* エラーメッセージ */
+.error-message {
+    color: #dc2626;
+    text-align: center;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .request-card {
+        padding: 25px 20px;
+    }
+
+    .request-title {
+        font-size: 23px;
+    }
+
+    .amount-value {
+        font-size: 30px;
+    }
+}
