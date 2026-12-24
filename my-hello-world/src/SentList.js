@@ -34,13 +34,14 @@ function SentList() {
             width="60"
             height="60"
           />
-
+ 
           <span>{user.name}</span>
 
           <span className="arrow"></span>
 
         </button>
       ))}
+      
     </div>
 	);
 }

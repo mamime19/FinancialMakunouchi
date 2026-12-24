@@ -1,0 +1,14 @@
+.home-button{width: 100%;
+    min-height: 60px;
+
+    background-color: #64748b;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}

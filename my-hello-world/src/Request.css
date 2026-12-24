@@ -1,6 +1,7 @@
 
 /* ⭐追加：画面全体の背景と中央配置 */
 .request-container {
+     width: 400px;
     min-height: 100vh;
     background-color: #f1f5f9;
 
@@ -15,6 +16,7 @@
 /* ⭐追加：入力部分をカード型にする */
 .request-card {
     background-color: white;
+    height: 87vh;
     width: 100%;
     max-width: 450px;
 
