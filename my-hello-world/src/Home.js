@@ -17,7 +17,7 @@ function Home() {
   const navigate = useNavigate();
   const [unpaidRequests, setUnpaidRequests] = useState([]);
   const humans = [human1, human2, human3, human4, human5, human6]
-  const customerId = 2; // テスト用ログインユーザーID
+  const customerId = 1; // テスト用ログインユーザーID
 
 useEffect(() => {
  async function checkUnpaidRequests() {
@@ -38,18 +38,59 @@ useEffect(() => {
 
     checkUnpaidRequests();
 }, []);
+const [showPopup, setShowPopup] = useState(true); 
   return (
      <div className="home-container">
             <div className="home-card">
-              {unpaidRequests.length > 0 && (
- <div className="unpaid-notification">
-        未払いの請求があります
-        <p>
-            未払い件数：{unpaidRequests.length}件
-        </p>
-    </div>
-)}
-                <h1 className="home-title">ホーム</h1>
+        
+{unpaidRequests.length > 0 && showPopup && (
+    <div className="popup-overlay">
+        <div className="popup-box">
+
+            {/* ⭐追加：右上の閉じるボタン */}
+            <button
+                className="popup-close"
+                onClick={() => setShowPopup(false)}
+            >
+                ×
+            </button>
+
+            {/* ⭐変更：未払い通知の内容 */}
+            <div className="unpaid-notification">
+                <h2>未払いの請求があります</h2>
+                <p>
+                    未払い件数：{unpaidRequests.length}件
+                </p>
+            </div>
+
+            {/* ⭐追加：確認ボタン */}
+            <button
+                className="popup-confirm"
+                onClick={() => {
+        // ⭐追加：遷移先URLを確認
+        const requestId = unpaidRequests[0].id;
+        console.log("遷移する請求ID:", requestId);
+
+        // ⭐変更：請求ID付きで遷移
+        navigate(`/RequestDetail/${requestId}`);}}
+            >
+                確認
+            </button>
+
+        </div>
+    </div>)} 
+                {/* ⭐追加：ホームタイトルより上に未払い通知を表示 */}
+            {unpaidRequests.length > 0 && (
+                <button
+                    className="header-unpaid-notification"
+                    onClick={() => setShowPopup(true)}
+                >
+                    <span>未払いの請求があります</span>
+                    <span>未払い件数：{unpaidRequests.length}件</span>
+                </button>
+            )}
+
+                            <h1 className="home-title">ホーム</h1>
 
       <img src={humans[Number(customer.id) - 1]} alt="ユーザーアイコン" width="100" height="100" className="user-icon"/>
       <div className="user-info">

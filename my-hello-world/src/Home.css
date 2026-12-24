@@ -90,3 +90,103 @@
         font-size: 24px;
     }
 }
+
+/* ⭐追加：画面全体を覆う背景 */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* ⭐追加：ポップアップ本体 */
+.popup-box {
+    position: relative;
+    width: 85%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* ⭐追加：右上の×ボタン */
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+/* ⭐追加：未払い通知 */
+.unpaid-notification {
+    text-align: left;
+    color: #1e293b;
+    margin-top: 10px;
+}
+
+.unpaid-notification h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.unpaid-notification p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* ⭐追加：確認ボタン */
+.popup-confirm {
+    width: 100%;
+    height: 65px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.popup-confirm:hover {
+    background-color: #1d4ed8;
+}
+
+/* ⭐追加：ホームタイトル上部の未払い通知 */
+.header-unpaid-notification {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.header-unpaid-notification:hover {
+    background-color: #fecaca;
+}

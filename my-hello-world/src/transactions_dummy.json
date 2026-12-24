@@ -151,6 +151,14 @@
       "amount": 30,
       "message": "t",
       "created_at": "2026-12-24T02:04:23.285Z"
+    },
+    {
+      "transaction_id": 20,
+      "sender_id": 2,
+      "receiver_id": 1,
+      "amount": 200,
+      "message": "メリークリスマス",
+      "created_at": "2026-12-24T03:03:17.928Z"
     }
   ]
 }
