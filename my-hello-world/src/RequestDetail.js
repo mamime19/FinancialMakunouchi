@@ -25,29 +25,52 @@ function RequestDetail() {
 
     // ① 請求情報を取得する
     useEffect(() => {
-    async function getRequest() {
-        setRequest(null);
-        setError("");
+		async function getRequest() {
+			setRequest(null);
+			setError("");
 
-        try {
-            const response = await fetch(
-                `http://127.0.0.1:3001/requests/${id}`
-            );
+			try {
+				const response = await fetch(
+					`http://127.0.0.1:3001/requests/${id}`
+				);
 
-            const data = await response.json();
+				const data = await response.json();
 
-            if (!response.ok) {
-                setError(data.message);
-                return;
-            }
+				if (!response.ok) {
+					setError(data.message);
+					return;
+				}
 
-            setRequest(data.request);
+				setRequest(data.request);
 
-        } catch (error) {
-            setError("請求情報の取得に失敗しました");
-        }
-    }
+			} catch (error) {
+				setError("請求情報の取得に失敗しました");
+			}
+		}
+			async function registerPayer() {
+		try {
+		const response = await fetch(
+			`http://127.0.0.1:3001/requests/${id}/payer`,
+			{
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ payerId: senderId }),
+			}
+		);
 
+		const data = await response.json();
+
+		if (!response.ok) {
+			console.error("サーバーエラー:", data.message);
+			return;
+		}
+
+		console.log("登録成功:", data);
+		} catch (error) {
+		console.error("支払者IDの登録に失敗しました", error);
+		}
+		}
+		registerPayer();
          getRequest();
         }, [id]);
     // ② 支払い処理

@@ -24,6 +24,7 @@ function App() {
                 <Route path="/RequestComplete" element={<RequestComplete />} />
                 <Route path="/request/:id" element={<RequestDetail />}/>
                 <Route path="/Log" element={<Log />}/>
+                <Route path="/RequestDetail/:id" element={<RequestDetail />}/>
             </Routes>
         </div>
     );

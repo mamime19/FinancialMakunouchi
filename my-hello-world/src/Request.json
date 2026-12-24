@@ -45,6 +45,26 @@
       "createdAt": "2026-12-24T02:04:14.079Z",
       "senderId": "2",
       "paidAt": "2026-12-24T02:04:23.285Z"
+    },
+    {
+      "id": "af12856b-616a-4433-87b7-86c31a1714ed",
+      "amount": 200,
+      "comment": "メリークリスマス",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T02:22:52.627Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T03:03:17.929Z"
+    },
+    {
+      "id": "78b7b89a-0471-4ca7-bb99-6682172a86f3",
+      "amount": 100,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T03:06:36.619Z",
+      "payer_id": 2
     }
   ]
 }
