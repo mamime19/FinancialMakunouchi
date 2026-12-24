@@ -488,6 +488,79 @@ app.get("/requests", (req, res) => {
         });
     }
 });
+
+app.get("/requests/unpaid/:payerId", (req, res) => {
+ try {
+        const payerId = Number(req.params.payerId);
+
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        const unpaidRequests = requestDb.requestTable.filter(
+            item =>
+                Number(item.payer_id) === payerId &&
+                item.status === "pending"
+        );
+
+        res.status(200).json({
+            requests: unpaidRequests
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "未払い請求の取得に失敗しました"
+        });
+    }
+})
+
+app.post("/requests/:id/payer", (req, res) => {
+ try {
+        const requestId = req.params.id;
+        const payerId = Number(req.body.payerId);
+
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        const request = requestDb.requestTable.find(
+            item => item.id === requestId
+        );
+
+        if (!request) {
+            return res.status(404).json({
+                message: "請求情報が見つかりません"
+            });
+        }
+
+        if (!Number.isSafeInteger(payerId)) {
+            return res.status(400).json({
+                message: "支払者IDが不正です"
+            });
+        }
+
+        request.payer_id = payerId;
+
+        fs.writeFileSync(
+            requestPath,
+            JSON.stringify(requestDb, null, 2),
+            "utf8"
+        );
+
+        res.status(200).json({
+            message: "支払者IDを登録しました"
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "支払者IDの登録に失敗しました"
+        });
+    }
+});
       
 app.listen(3001, "127.0.0.1", () => {
     console.log("APIサーバー起動：http://127.0.0.1:3001");
