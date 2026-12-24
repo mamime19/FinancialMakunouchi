@@ -257,7 +257,7 @@ console.log("Request.jsonへの保存完了");
     }
 });
     // ⭐ 請求に対する支払いAPI
-    app.post("/payments/:id", (req, res) => {
+app.post("/payments/:id", (req, res) => {
     console.log("★ 請求支払いAPIが呼び出されました");
     
 
@@ -399,7 +399,8 @@ console.log("Request.jsonへの保存完了");
         );
 
         // ⑭ 請求ステータスを更新
-        request.status = "paid";
+        request.status = "completed";
+        request.senderId = sender.id; // 支払った人のIDを保存
         request.paidAt = new Date().toISOString();
 
         fs.writeFileSync(
@@ -433,7 +434,61 @@ console.log("Request.jsonへの保存完了");
     }
 });
 
-        
+// 過去に発行した請求一覧を取得するAPI
+app.get("/requests", (req, res) => {
+    try {
+        // 請求を発行したユーザーID
+        const userId = req.query.userId;
+
+        // Request.jsonを読み込む
+        const requestDb = JSON.parse(
+            fs.readFileSync(requestPath, "utf8")
+        );
+
+        // db.jsonを読み込む
+        const db = JSON.parse(
+            fs.readFileSync(dbPath, "utf8")
+        );
+
+        // 自分が発行した請求情報だけを取得
+        const requests = requestDb.requestTable
+            .filter(request =>
+                String(request.userId) === String(userId)
+            )
+            .map(request => {
+
+                // 支払い済みの場合、支払った人を取得
+                const payer = request.status === "completed"
+                    ? db.userTable.find(user =>
+                        String(user.id) === String(request.senderId)
+                    )
+                    : null;
+
+                return {
+                    ...request,
+                    payer: payer
+                        ? {
+                            id: payer.id,
+                            name: payer.name,
+                            image: payer.image
+                        }
+                        : null
+                };
+            });
+
+        res.status(200).json({
+            requests: requests
+        });
+
+    } catch (error) {
+        console.error("請求一覧取得エラー:", error);
+
+        res.status(500).json({
+            message: "請求情報の取得に失敗しました"
+        });
+    }
+});
+      
 app.listen(3001, "127.0.0.1", () => {
     console.log("APIサーバー起動：http://127.0.0.1:3001");
 });
