@@ -136,7 +136,6 @@ function SentInput() {
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
 				/>
-				<span>円</span>
 			</div>
 
 			<button

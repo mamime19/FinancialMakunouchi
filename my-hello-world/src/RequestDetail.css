@@ -145,6 +145,11 @@
     transition: background-color 0.2s;
 }
 
+.request-detail-send-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
 .request-detail-send-button:hover {
     background-color: #1d4ed8;
 }

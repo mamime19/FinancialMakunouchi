@@ -1,40 +1,129 @@
+/* 画面全体の背景と中央配置 */
+.sentlist-container {
+    min-height: 100vh;
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #f1f5f9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* 白いカード */
+.sentlist-card {
+    width: 100%;
+    max-width: 450px;
+    min-height: 500px;
+    background-color: white;
+
+    padding: 35px 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    box-sizing: border-box;
+}
+
+/* タイトル */
+.sentlist-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1e293b;
+    text-align: center;
+    margin: 0;
+}
+
+/* ユーザー一覧を縦並びにする */
+.user-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ユーザー選択ボタン */
 .user-button {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  padding: 20px;
-  margin-bottom: 15px;
+    display: flex;
+    align-items: center;
 
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 12px;
+    width: 100%;
+    min-height: 80px;
+    padding: 15px;
+    box-sizing: border-box;
 
-  cursor: pointer;
-  gap: 20px;
-  text-align: left;
-  font-size: 18px;
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+
+    cursor: pointer;
+    gap: 15px;
+    text-align: left;
+    font-size: 18px;
+    color: #334155;
+    transition: 0.2s;
 }
 
 .user-button:hover {
-  background-color: #f0f4ff;
+    background-color: #f0f4ff;
 }
 
+/* ユーザー画像 */
 .user-button img {
-  border-radius: 50%;
-  object-fit: cover;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
+/* ユーザー名 */
 .user-button span:nth-of-type(1) {
-  flex: 1;
-  font-weight: bold;
+    flex: 1;
+    font-weight: bold;
 }
 
+/* 右側の矢印 */
 .arrow {
-  font-size: 28px;
-  color: #888;
+    font-size: 28px;
+    color: #888;
 }
 
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;}
+/* ホームボタン */
+.home-button {
+    width: 100%;
+    min-height: 60px;
+    background-color: #64748b;
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.home-button:hover {
+    background-color: #475569;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+    .sentlist-card {
+        padding: 30px 20px;
+    }
+
+    .sentlist-title {
+        font-size: 24px;
+    }
+}

@@ -51,8 +51,152 @@
       "amount": 200,
       "comment": "メリークリスマス",
       "userId": "1",
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2026-12-24T02:22:52.627Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T03:03:17.929Z"
+    },
+    {
+      "id": "78b7b89a-0471-4ca7-bb99-6682172a86f3",
+      "amount": 100,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T03:06:36.619Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T04:22:49.879Z"
+    },
+    {
+      "id": "439b5509-5d11-4c26-9b30-35884cbbfd42",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T04:24:29.447Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T04:26:08.594Z"
+    },
+    {
+      "id": "c22181d2-1f92-4149-a3ac-ad5144c9cfd7",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T04:26:29.950Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T05:53:33.282Z"
+    },
+    {
+      "id": "24cfd7a2-b01c-428b-86ec-591f8f6025ae",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T04:50:01.273Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T04:50:15.168Z"
+    },
+    {
+      "id": "9f4fd493-8804-4aaa-a47d-f529482ca488",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T04:57:01.400Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T04:57:14.765Z"
+    },
+    {
+      "id": "a3c681a6-e6b6-4615-b0ed-5024fe9df3dc",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T05:02:16.620Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T05:54:13.228Z"
+    },
+    {
+      "id": "d85dd0a5-b27f-4b73-8b10-cd96ed4b605b",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T05:06:18.294Z",
+      "payer_id": 2
+    },
+    {
+      "id": "2895bf3d-6b2a-45b1-8760-b83c74fe458b",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T05:13:09.968Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T05:16:51.293Z"
+    },
+    {
+      "id": "d98b8634-b7cc-4365-9c5a-344c13966ff3",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T05:22:11.084Z",
+      "payer_id": 2
+    },
+    {
+      "id": "2af2f00c-13c0-4aa0-a0a2-918af67726de",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T05:29:54.959Z",
+      "payer_id": 2
+    },
+    {
+      "id": "e1b04823-8ea9-44e9-873e-0851b2ef9023",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T05:32:40.731Z",
+      "payer_id": 2
+    },
+    {
+      "id": "9bab847e-0821-4b26-a86e-f8c2b86f0939",
+      "amount": 1000,
+      "comment": "",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T05:50:41.898Z",
+      "payer_id": 2
+    },
+    {
+      "id": "e42e0c6a-f617-4dd2-8dfd-d54337e10220",
+      "amount": 1000,
+      "comment": "お金欲しい",
+      "userId": "1",
+      "status": "completed",
+      "createdAt": "2026-12-24T05:59:43.011Z",
+      "payer_id": 2,
+      "senderId": "2",
+      "paidAt": "2026-12-24T06:00:23.178Z"
+    },
+    {
+      "id": "c8b05936-b79b-4fcf-b167-e01ee0463a37",
+      "amount": 1000,
+      "comment": "test",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T06:03:25.659Z",
       "payer_id": 2
     }
   ]

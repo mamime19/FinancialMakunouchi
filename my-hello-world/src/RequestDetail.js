@@ -78,7 +78,7 @@ function RequestDetail() {
 
         if (paying) return;
 
-        if (request.status === "paid") {
+        if (request.status !== "pending") {
             alert("この請求は既に支払い済みです");
             return;
         }
@@ -119,6 +119,7 @@ function RequestDetail() {
 
             // 支払い完了画面へ移動
             navigate("/SentComplete", {
+                replace: true,
                 state: {
                     payment: data.payment
                 }
@@ -209,7 +210,7 @@ function RequestDetail() {
             <button
                 className="request-detail-send-button"
                 onClick={handlePayment}
-                disabled={request.status === "paid" || paying}
+                disabled={request.status !== "pending" || paying}
             >
                 {paying
                     ? "支払い処理中..."
