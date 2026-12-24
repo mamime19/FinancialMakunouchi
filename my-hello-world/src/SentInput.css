@@ -13,7 +13,13 @@
 .sent-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+}
+
+.sent-form p,
+.sent-form h2,
+.sent-form h4 {
+    margin: 6px 0;
 }
 
 .sent-form label {
@@ -71,4 +77,42 @@
 .error-message {
     color: red;
     font-size: 14px;
+}
+
+.amount-input {
+    position: relative;
+    width: 100%;
+}
+
+.sent-button{ 
+    width: 100%;
+    min-height: 65px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.sent-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.home-button {
+    width: 100%;
+    min-height: 60px;
+    background-color: #64748b;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
 }

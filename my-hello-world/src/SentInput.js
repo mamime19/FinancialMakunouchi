@@ -101,7 +101,7 @@ function SentInput() {
         <div>
             
             <div className="recipient-info">
-            <p>送金先：{recipient.name}</p>
+            <h4>送金先：{recipient.name}</h4>
 			<img
                 src={images[recipient.image]}
                 alt={recipient.name}
@@ -128,20 +128,22 @@ function SentInput() {
 						setAmount(value);
 					}}
 				/>
-			<h2>メッセージ</h2>
-			<input
-				type="text"
-				placeholder="メッセージを入力してください"
-				value={input}
-				onChange={(e) => setInput(e.target.value)}
-			/>
-			<span className="yen">円</span>
+			<h4>メッセージ</h4>
+			<div className="amount-input">
+				<input
+					type="text"
+					placeholder="メッセージを入力してください"
+					value={input}
+					onChange={(e) => setInput(e.target.value)}
+				/>
+				<span>円</span>
+			</div>
 
 			<button
   					disabled={!isValidAmount || isSending}
   					onClick={handleTransfer}
   					type="button"
-  					className="bg-blue-600 text-white px-6 py-3 rounded-lg"
+  					className="sent-button"
 			>
 				{isSending ? "送金中..." : "送金する"}
 			</button>
@@ -152,7 +154,7 @@ function SentInput() {
                 </p>
             )}
 
-           <button onClick={() => navigate("/")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
+           <button onClick={() => navigate("/")} type="button" className="home-button">
             ホーム画面に戻る
             </button>
             </div>

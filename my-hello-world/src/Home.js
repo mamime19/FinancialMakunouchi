@@ -2,6 +2,7 @@ import React from 'react';
 import human1 from './images/human1.png';
 import db from './db.json'; // 一旦 db として読み込む
 import { useNavigate } from "react-router-dom";
+import './Home.css';
 
 
 function Home() {
@@ -9,23 +10,30 @@ function Home() {
   const customer = db.userTable.find((c) => c.id === "1");
   const navigate = useNavigate();
   return (
-    <div>
-      <img src={human1} alt="ユーザーアイコン" width="100" height="100" />
-      <div>
+     <div className="home-container">
+            <div className="home-card">
+                <h1 className="home-title">ホーム</h1>
+
+      <img src={human1} alt="ユーザーアイコン" width="100" height="100" className="user-icon"/>
+      <div className="user-info">
         <p>口座番号：{customer.kozaBango}</p>
         <p>ユーザー名：{customer.name}</p>
         <p>預金残高：{customer.zandaka.toLocaleString()}円</p>
       </div>
-	  <button onClick={() => navigate("/SentList")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
-        送金する
-      </button>
-      <button onClick={() => navigate("/Request")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
-        請求する
-      </button>
-      <button onClick={() => navigate("/Log")} type="button" className="bg-blue-600 text-white px-6 py-3 rounded-lg">
-        履歴
-      </button>
+      <div className="home-buttons">
+          <button onClick={() => navigate("/SentList")} type="button" className="home-button">
+            送金する
+          </button>
+          <button onClick={() => navigate("/Request")} type="button" className="home-button">
+            請求する
+          </button>
+          <button onClick={() => navigate("/Log")} type="button" className="home-button">
+            履歴
+          </button>
+      </div>
     </div>
+    </div>
+    
   );
 }
 
