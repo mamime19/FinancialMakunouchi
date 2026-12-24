@@ -45,6 +45,15 @@
       "createdAt": "2026-12-24T02:04:14.079Z",
       "senderId": "2",
       "paidAt": "2026-12-24T02:04:23.285Z"
+    },
+    {
+      "id": "af12856b-616a-4433-87b7-86c31a1714ed",
+      "amount": 200,
+      "comment": "メリークリスマス",
+      "userId": "1",
+      "status": "pending",
+      "createdAt": "2026-12-24T02:22:52.627Z",
+      "payer_id": 2
     }
   ]
 }

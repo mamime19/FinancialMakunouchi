@@ -1,20 +1,57 @@
 import React from 'react';
 import human1 from './images/human1.png';
+import human2 from './images/human2.png';
+import human3 from './images/human3.png';
+import human4 from './images/human4.png';
+import human5 from './images/human5.png';
+import human6 from './images/human6.png';
 import db from './db.json'; // 一旦 db として読み込む
-import { useNavigate } from "react-router-dom";
+import { useNavigate} from "react-router-dom";
 import './Home.css';
-
+import { useEffect, useState } from "react";
 
 function Home() {
+  const homeuser = "1";
   // db の中の配列（例: customers や users など）を指定して find する
-  const customer = db.userTable.find((c) => c.id === "1");
+  const customer = db.userTable.find((c) => c.id === homeuser);
   const navigate = useNavigate();
+  const [unpaidRequests, setUnpaidRequests] = useState([]);
+  const humans = [human1, human2, human3, human4, human5, human6]
+  const customerId = 2; // テスト用ログインユーザーID
+
+useEffect(() => {
+ async function checkUnpaidRequests() {
+        try {
+            const response = await fetch(
+                `http://127.0.0.1:3001/requests/unpaid/${customerId}`
+            );
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setUnpaidRequests(data.requests);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    checkUnpaidRequests();
+}, []);
   return (
      <div className="home-container">
             <div className="home-card">
+              {unpaidRequests.length > 0 && (
+ <div className="unpaid-notification">
+        未払いの請求があります
+        <p>
+            未払い件数：{unpaidRequests.length}件
+        </p>
+    </div>
+)}
                 <h1 className="home-title">ホーム</h1>
 
-      <img src={human1} alt="ユーザーアイコン" width="100" height="100" className="user-icon"/>
+      <img src={humans[Number(customer.id) - 1]} alt="ユーザーアイコン" width="100" height="100" className="user-icon"/>
       <div className="user-info">
         <p>口座番号：{customer.kozaBango}</p>
         <p>ユーザー名：{customer.name}</p>
