@@ -1,9 +1,10 @@
 /* 画面全体の背景と中央配置 */
 .request-complete-container {
     min-height: 100vh;
+    width: 400px;
     background-color: #f1f5f9;
 
-    display: flex;
+   display: flex;
     justify-content: center;
     align-items: center;
 
@@ -55,6 +56,7 @@
     text-align: center;
     color: #1e293b;
     margin: 0;
+    line-height: 0.7;
 }
 
 /* 説明文 */
@@ -117,7 +119,7 @@
 }
 
 /* ホームボタン */
-.request-complete-home-button {
+.home-button {
     width: 100%;
     min-height: 60px;
 

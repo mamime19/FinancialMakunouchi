@@ -26,7 +26,10 @@ function RequestComplete() {
                 </div>
 
                 <h2 className="request-complete-title">
-                    請求リンクが作成されました
+                    請求リンクが
+                    <br />
+                    <br/>
+                    作成されました
                 </h2>
 
                 <p className="request-complete-description">
@@ -53,7 +56,7 @@ function RequestComplete() {
                 </div>
 
                 <button
-                    className="request-complete-home-button"
+                    className="home-button"
                     onClick={() => navigate("/")}
                     type="button"
                 >
