@@ -1,60 +1,52 @@
-import React from 'react';
-import human1 from './images/human1.png';
-import human2 from './images/human2.png';
-import human3 from './images/human3.png';
-import human4 from './images/human4.png';
-import human5 from './images/human5.png';
-import human6 from './images/human6.png';
-import db from './db.json';
-import { useNavigate } from 'react-router-dom';
-import './SentList.css';
 
-function SentList() {
-    const userId = "1";
 
-    const users = db.userTable.filter(
-        user => user.id !== userId
-    );
+            <p>口座番号：{recipient.kozaBango}</p>
+            </div>
+            <div className="sent-form">
+            <p>
+                送金可能上限金額：
+                {maxAmount.toLocaleString()}円
+            </p>
 
-    const humans = [human1, human2, human3, human4, human5, human6];
-    const navigate = useNavigate();
+			<h4>送金金額入力</h4>
+				<input
+					type="text"
+					inputMode="numeric"
+					placeholder="金額を入力してください"
+					value={amount}
+					onChange={(e) => {
+						const value = e.target.value.replace(/[^0-9]/g, "");
+						setAmount(value);
+					}}
+				/>
+			<h4>メッセージ</h4>
+			<div className="amount-input">
+				<input
+					type="text"
+					placeholder="メッセージを入力してください"
+					value={input}
+					onChange={(e) => setInput(e.target.value)}
+				/>
+			</div>
 
-    return (
-        <div className="sentlist-container">
-            <div className="sentlist-card">
+			<button
+  					disabled={!isValidAmount || isSending}
+  					onClick={handleTransfer}
+  					type="button"
+  					className="sent-button"
+			>
+				{isSending ? "送金中..." : "送金する"}
+			</button>
 
-                <h1 className="sentlist-title">
-                    ユーザー一覧
-                </h1>
+            {isOverBalance && (
+                <p style={{ color: "red" }}>
+                    送金可能な上限金額を超えています
+                </p>
+            )}
 
-                <div className="user-list">
-                    {users.map((user) => (
-                        <button
-                            key={user.id}
-                            onClick={() => navigate(`/SentInput/${user.id}`)}
-                            className="user-button"
-                            type="button"
-                        >
-                            <img
-                                src={humans[Number(user.id) - 1]}
-                                alt={user.name}
-                            />
-
-                            <span>{user.name}</span>
-
-                            <span className="arrow">›</span>
-
-                        </button>
-                    ))}
-                </div>
-
-                <button
-                    className="home-button"
-                    onClick={() => navigate("/")}
-                    type="button"
-                >
-                    ホームに戻る
-                </button>
+           <button onClick={() => navigate("/")} type="button" className="home-button">
+            ホーム画面に戻る
+            </button>
 
             </div>
         </div>

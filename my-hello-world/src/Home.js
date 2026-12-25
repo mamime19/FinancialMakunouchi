@@ -11,13 +11,13 @@ import './Home.css';
 import { useEffect, useState } from "react";
 
 function Home() {
-  const homeuser = "1";
+  const homeuser = "2";
   // db の中の配列（例: customers や users など）を指定して find する
   const customer = db.userTable.find((c) => c.id === homeuser);
   const navigate = useNavigate();
   const [unpaidRequests, setUnpaidRequests] = useState([]);
   const humans = [human1, human2, human3, human4, human5, human6]
-  const customerId = 1; // テスト用ログインユーザーID
+  const customerId = 2; // テスト用ログインユーザーID
 
 useEffect(() => {
  async function checkUnpaidRequests() {

@@ -10,39 +10,55 @@ import { useNavigate } from 'react-router-dom';
 import './SentList.css';
 
 function SentList() {
-	const userId = "1";
-	const users = db.userTable.filter(
-		user => user.id !==userId
-	);
-	const humans = [human1, human2, human3, human4, human5, human6]
-  const navigate = useNavigate();
-	return(
-		<div>
-      <h1>ユーザー一覧</h1>
+    const userId = "1";
 
-      {users.map((user) => (
-        <button
-          key={user.id}
-          onClick={() => navigate(`/SentInput/${user.id}`)}
-          className="user-button"
-          type="button"
-        >
+    const users = db.userTable.filter(
+        user => user.id !== userId
+    );
 
-          <img
-            src={humans[Number(user.id) - 1]}
-            alt={user.name}
-            width="60"
-            height="60"
-          />
- 
-          <span>{user.name}</span>
+    const humans = [human1, human2, human3, human4, human5, human6];
+    const navigate = useNavigate();
 
-          <span className="arrow"></span>
+    return (
+        <div className="sentlist-container">
+            <div className="sentlist-card">
 
-        </button>
-      ))}
-      
-    </div>
-	);
+                <h1 className="sentlist-title">
+                    ユーザー一覧
+                </h1>
+
+                <div className="user-list">
+                    {users.map((user) => (
+                        <button
+                            key={user.id}
+                            onClick={() => navigate(`/SentInput/${user.id}`)}
+                            className="user-button"
+                            type="button"
+                        >
+                            <img
+                                src={humans[Number(user.id) - 1]}
+                                alt={user.name}
+                            />
+
+                            <span>{user.name}</span>
+
+                            <span className="arrow">›</span>
+
+                        </button>
+                    ))}
+                </div>
+
+                <button
+                    className="home-button"
+                    onClick={() => navigate("/")}
+                    type="button"
+                >
+                    ホームに戻る
+                </button>
+
+            </div>
+        </div>
+    );
 }
+
 export default SentList;
